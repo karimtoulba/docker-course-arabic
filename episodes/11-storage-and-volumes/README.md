@@ -1,20 +1,14 @@
 # Docker 11 · Storage and Volumes
-<div dir="rtl">
 
-وقت الحلقة في الفيديو الطويل: **1:16:56**
+Episode time in the full video: **1:16:56**
 
-الحلقة دي بتبدأ بمسح الـ container اللي اسمه `api` واللي فضل شغال من حلقة 10.
+This episode starts by removing the `api` container that was left running from episode 10.
 
-</div>
 ```bash
 docker rm -f api
 ```
 
-<div dir="rtl">
-
-### المشكلة
-
-</div>
+### The problem
 
 ```bash
 docker run -d --name box alpine sleep 3600
@@ -24,11 +18,7 @@ docker rm -f box && docker run -d --name box alpine sleep 3600
 docker exec box cat /note.txt
 ```
 
-<div dir="rtl">
-
-### الحل: volume
-
-</div>
+### The fix: a volume
 
 ```bash
 docker volume create notes
@@ -40,22 +30,14 @@ docker exec box cat /data/note.txt
 docker volume inspect --format "{{.Mountpoint}}" notes
 ```
 
-<div dir="rtl">
-
-### مع database
-
-</div>
+### With a database
 
 ```bash
 docker run -d --name db -e POSTGRES_PASSWORD=secret -v pgdata:/var/lib/postgresql/data postgres:17
 docker volume ls
 ```
 
-<div dir="rtl">
-
-### الـ Bind Mount
-
-</div>
+### Bind mounts
 
 ```bash
 mkdir site && echo "<h1>NileCare</h1>" > site/index.html
@@ -65,11 +47,7 @@ echo "<h1>NileCare Clinics</h1>" > site/index.html
 curl localhost:8080
 ```
 
-<div dir="rtl">
-
-### التنضيف
-
-</div>
+### Clean up
 
 ```bash
 docker rm -f box dev && docker volume rm notes && rm -r site

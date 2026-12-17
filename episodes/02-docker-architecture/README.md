@@ -1,10 +1,6 @@
 # Docker 02 · Docker Architecture
 
-<div dir="rtl">
-
-الأوامر اللي في الحلقة:
-
-</div>
+Commands from the episode:
 
 ```bash
 docker version

@@ -1,31 +1,20 @@
 # Docker 12 · Networking
-<div dir="rtl">
 
-وقت الحلقة في الفيديو الطويل: **1:24:19**
+Episode time in the full video: **1:24:19**
 
-الحلقة دي بتستخدم الـ container اللي اسمه `db` من حلقة 11.
+This episode uses the `db` container from episode 11.
 
-**ملاحظات:**
+**Notes:**
 
-- الـ IP عندك ممكن يبقى مختلف عن `172.17.0.2`، فاستخدم اللي طلعلك من `hostname -i`.
+- Your IP may differ from `172.17.0.2`; use the one you got from `hostname -i`.
 
-</div>
-
-<div dir="rtl">
-
-### الشبكات الجاهزة
-
-</div>
+### The built-in networks
 
 ```bash
 docker network ls
 ```
 
-<div dir="rtl">
-
-### المشكلة
-
-</div>
+### The problem
 
 ```bash
 docker run -d --name api nilecare-api:2.2
@@ -34,11 +23,7 @@ docker exec db hostname -i
 docker run --rm alpine ping -c 1 172.17.0.2
 ```
 
-<div dir="rtl">
-
-### الحل: شبكة بإيدينا
-
-</div>
+### The fix: our own network
 
 ```bash
 docker network create nilecare-net
@@ -47,21 +32,13 @@ docker rm -f api && docker run -d --name api --network nilecare-net nilecare-api
 docker run --rm --network nilecare-net alpine ping -c 1 db
 ```
 
-<div dir="rtl">
-
-### البورتات جوه الشبكة
-
-</div>
+### Ports inside the network
 
 ```bash
 docker run --rm --network nilecare-net alpine wget -qO- api:8000
 ```
 
-<div dir="rtl">
-
-### العزل بالشبكات
-
-</div>
+### Isolation with networks
 
 ```bash
 docker network create frontend
@@ -70,11 +47,7 @@ docker run --rm --network frontend alpine ping -c 1 api
 docker run --rm --network frontend alpine ping -c 1 db
 ```
 
-<div dir="rtl">
-
-### التنضيف
-
-</div>
+### Clean up
 
 ```bash
 docker rm -f api db && docker network rm frontend nilecare-net

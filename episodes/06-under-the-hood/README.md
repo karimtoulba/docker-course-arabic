@@ -1,19 +1,12 @@
 # Docker 06 · Under the Hood
-<div dir="rtl">
 
-وقت الحلقة في الفيديو الطويل: **40:11**
+Episode time in the full video: **40:11**
 
-**ملاحظات:**
+**Notes:**
 
-- الرقم `41230` هو الـ PID اللي طلع عندي. استخدم الرقم اللي طلعلك من الأمر اللي قبله.
+- `41230` is the PID I got. Use the number you got from the previous command.
 
-</div>
-
-<div dir="rtl">
-
-### السؤال الأول: يشوف إيه؟
-
-</div>
+### Question one: what can it see?
 
 ```bash
 docker run -d --name web nginx:1.27
@@ -25,11 +18,7 @@ sudo ls -l /proc/41230/ns
 ls -l /proc/$$/ns
 ```
 
-<div dir="rtl">
-
-### السؤال التاني: ياخد قد إيه؟
-
-</div>
+### Question two: how much can it use?
 
 ```bash
 docker stats --no-stream web
@@ -39,11 +28,7 @@ docker run --name hog --memory 20m alpine sh -c "head -c 200m /dev/zero | tail"
 docker inspect --format "{{.State.ExitCode}} {{.State.OOMKilled}}" hog
 ```
 
-<div dir="rtl">
-
-### السؤال التالت: ملفاته منين؟
-
-</div>
+### Question three: where do its files come from?
 
 ```bash
 docker exec web sh -c "echo hello > /tmp/note.txt"

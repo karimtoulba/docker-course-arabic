@@ -1,51 +1,32 @@
 # Docker 05 · Container Lifecycle
-<div dir="rtl">
 
-وقت الحلقة في الفيديو الطويل: **31:23**
+Episode time in the full video: **31:23**
 
-**ملاحظات:**
+**Notes:**
 
-- الأمر `sudo systemctl restart docker` بيشتغل على Linux بس. على Docker Desktop اعمل Restart من البرنامج نفسه.
+- `sudo systemctl restart docker` only works on Linux. On Docker Desktop, restart Docker from the app itself.
 
-</div>
-
-<div dir="rtl">
-
-### نبدأ من الصفر
-
-</div>
+### Starting from scratch
 
 ```bash
 docker ps -a
 ```
 
-<div dir="rtl">
-
 ### Created
-
-</div>
 
 ```bash
 docker create --name web nginx:1.27
 docker ps -a
 ```
 
-<div dir="rtl">
-
 ### Up
-
-</div>
 
 ```bash
 docker start web
 docker ps
 ```
 
-<div dir="rtl">
-
 ### Paused
-
-</div>
 
 ```bash
 docker pause web
@@ -53,22 +34,14 @@ docker ps
 docker unpause web
 ```
 
-<div dir="rtl">
-
-### Exited والـ exit code
-
-</div>
+### Exited and the exit code
 
 ```bash
 docker stop web
 docker ps -a
 ```
 
-<div dir="rtl">
-
-### لما الـ process يعاند: 137
-
-</div>
+### When the process refuses to stop: 137
 
 ```bash
 docker run -d --name sleeper alpine sleep 1000
@@ -76,22 +49,14 @@ time docker stop sleeper
 docker ps -a --filter name=sleeper
 ```
 
-<div dir="rtl">
-
-### الكود 1: التطبيق وقع
-
-</div>
+### Code 1: the app crashed
 
 ```bash
 docker run --name fail alpine ls /nothing
 echo $?
 ```
 
-<div dir="rtl">
-
-### الكود 127: الأمر مش موجود
-
-</div>
+### Code 127: command not found
 
 ```bash
 docker run --name ghost alpine notacommand
@@ -99,11 +64,7 @@ echo $?
 docker ps -a --filter name=ghost
 ```
 
-<div dir="rtl">
-
 ### Restarting
-
-</div>
 
 ```bash
 docker run -d --name crasher --restart on-failure:3 alpine sh -c "echo starting; sleep 2; exit 1"
@@ -112,11 +73,7 @@ docker inspect --format "{{.RestartCount}} {{.State.Status}}" crasher
 docker logs crasher
 ```
 
-<div dir="rtl">
-
-### always ولا unless-stopped؟
-
-</div>
+### always or unless-stopped?
 
 ```bash
 docker run -d --name a1 --restart always nginx:1.27

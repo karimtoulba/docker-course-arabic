@@ -1,25 +1,14 @@
 # Docker 07 · Images Deep Dive
-<div dir="rtl">
 
-وقت الحلقة في الفيديو الطويل: **47:44**
+Episode time in the full video: **47:44**
 
-</div>
-
-<div dir="rtl">
-
-### الاسم الكامل
-
-</div>
+### The full name
 
 ```bash
 docker image inspect --format "{{.RepoTags}} {{.RepoDigests}}" nginx:1.27
 ```
 
-<div dir="rtl">
-
-### الطبقات
-
-</div>
+### Layers
 
 ```bash
 docker pull python:3.12-slim
@@ -27,32 +16,20 @@ docker pull python:3.11-slim
 docker image history python:3.12-slim
 ```
 
-<div dir="rtl">
-
-### الـ Tag والـ Digest
-
-</div>
+### Tag and digest
 
 ```bash
 docker images --digests python
 ```
 
-<div dir="rtl">
-
-### الأحجام
-
-</div>
+### Sizes
 
 ```bash
 docker pull python:3.12-alpine
 docker images python
 ```
 
-<div dir="rtl">
-
-### إدارة الـ images
-
-</div>
+### Managing images
 
 ```bash
 docker tag python:3.12-slim mypython:v1
@@ -63,11 +40,7 @@ ls -lh python-slim.tar
 docker load -i python-slim.tar
 ```
 
-<div dir="rtl">
-
-### المعمارية
-
-</div>
+### Architecture
 
 ```bash
 docker image inspect --format "{{.Architecture}}" python:3.12-slim

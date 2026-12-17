@@ -1,55 +1,36 @@
 # Docker 10 · Registries
-<div dir="rtl">
 
-وقت الحلقة في الفيديو الطويل: **1:09:52**
+Episode time in the full video: **1:09:52**
 
-قبل ما تبدأ: الحلقة دي بتستخدم نسخة اسمها `nilecare-api:2.2`، وآخر نسخة عملناها في حلقة 9 هي `1.4`. اعمل منها النسخة دي الأول:
+Before you start: this episode uses a version called `nilecare-api:2.2`, but the last version we built in episode 9 is `1.4`. Create it from that first:
 
 ```bash
 docker tag nilecare-api:1.4 nilecare-api:2.2
 ```
 
-وبدّل `karimtoulba` باسم حسابك على Docker Hub.
+Also replace `karimtoulba` with your own Docker Hub username.
 
-</div>
-
-<div dir="rtl">
-
-### Docker Hub: تسجيل الدخول
-
-</div>
+### Docker Hub: logging in
 
 ```bash
 docker login
 ```
 
-<div dir="rtl">
-
-### الاسم هو العنوان
-
-</div>
+### The name is the address
 
 ```bash
 docker tag nilecare-api:2.2 karimtoulba/nilecare-api:2.2
 docker images | grep nilecare-api
 ```
 
-<div dir="rtl">
-
 ### Push
-
-</div>
 
 ```bash
 docker push karimtoulba/nilecare-api:2.2
 docker push karimtoulba/nilecare-api:2.2
 ```
 
-<div dir="rtl">
-
-### Pull من جهاز تاني
-
-</div>
+### Pull from another machine
 
 ```bash
 docker rmi karimtoulba/nilecare-api:2.2
@@ -58,11 +39,7 @@ curl localhost:8000
 docker rm -f api
 ```
 
-<div dir="rtl">
-
-### Registry خاص بينا
-
-</div>
+### Our own registry
 
 ```bash
 docker run -d --name registry -p 5000:5000 --restart unless-stopped registry:2
@@ -72,11 +49,7 @@ curl localhost:5000/v2/_catalog
 curl localhost:5000/v2/nilecare-api/tags/list
 ```
 
-<div dir="rtl">
-
-### أكتر من معالج
-
-</div>
+### More than one processor architecture
 
 ```bash
 docker run --rm --platform linux/arm64 karimtoulba/nilecare-api:2.2

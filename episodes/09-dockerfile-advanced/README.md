@@ -1,19 +1,12 @@
 # Docker 09 · Dockerfile Advanced
-<div dir="rtl">
 
-وقت الحلقة في الفيديو الطويل: **1:00:48**
+Episode time in the full video: **1:00:48**
 
-قبل ما تبدأ: انسخ كل الملفات اللي في `files` لفولدر `~/nilecare`، والـ Dockerfile الجديد هيبقى مكان القديم. وانسخ فولدر `files/fetch` لـ `~/fetch`.
+Before you start: copy all the files in `files` to your `~/nilecare` folder; the new Dockerfile replaces the old one. Also copy the `files/fetch` folder to `~/fetch`.
 
-الـ Dockerfile في الحلقة دي بيتغيّر على مراحل، وكل مرحلة ليها ملف جاهز. قبل كل مرحلة هتلاقي الأمر اللي بيحطه مكان الـ Dockerfile.
+The Dockerfile in this episode changes in stages, and each stage has a ready-made file. Before each stage you'll find the command that puts it in place of the Dockerfile.
 
-</div>
-
-<div dir="rtl">
-
-### التعديل الأول: الإغلاق النضيف
-
-</div>
+### Change one: clean shutdown
 
 ```bash
 echo "gunicorn==23.0.0" >> requirements.txt && cat requirements.txt
@@ -30,11 +23,7 @@ time docker stop api-shell
 docker rm api api-shell && rm Dockerfile.shell
 ```
 
-<div dir="rtl">
-
-### التعديل التاني: ENTRYPOINT
-
-</div>
+### Change two: ENTRYPOINT
 
 ```bash
 cat ~/fetch/Dockerfile
@@ -43,13 +32,9 @@ docker run --rm fetch
 docker run --rm fetch https://example.com/nothing-here
 ```
 
-<div dir="rtl">
+### Change three: ARG
 
-### التعديل التالت: ARG
-
-قبل الجزء ده: `cp Dockerfile.1.3 Dockerfile`
-
-</div>
+Before this part: `cp Dockerfile.1.3 Dockerfile`
 
 ```bash
 head -3 Dockerfile
@@ -58,13 +43,9 @@ docker image inspect --format "{{.Config.Labels.version}}" nilecare-api:1.3
 docker history --no-trunc nilecare-api:1.3 | grep APP_VERSION
 ```
 
-<div dir="rtl">
+### Change four: USER and HEALTHCHECK
 
-### التعديل الرابع: USER وHEALTHCHECK
-
-قبل الجزء ده: `cp Dockerfile.1.4 Dockerfile`
-
-</div>
+Before this part: `cp Dockerfile.1.4 Dockerfile`
 
 ```bash
 docker run --rm nilecare-api:1.3 whoami
@@ -76,11 +57,7 @@ docker ps
 docker ps
 ```
 
-<div dir="rtl">
-
-### التعديل الخامس: ملف الـ dockerignore
-
-</div>
+### Change five: the .dockerignore file
 
 ```bash
 echo "DB_PASSWORD=Sup3rS3cret" > .env

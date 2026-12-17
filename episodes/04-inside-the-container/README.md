@@ -1,22 +1,8 @@
 # Docker 04 · Inside the Container
-<div dir="rtl">
 
-وقت الحلقة في الفيديو الطويل: **19:21**
+Episode time in the full video: **19:21**
 
-</div>
-
-<div dir="rtl">
-
-### ندخل جوه container
-
-</div>
-
-
-<div dir="rtl">
-
-### ندخل جوه container
-
-</div>
+### Getting inside a container
 
 ```bash
 docker run -it ubuntu bash
@@ -29,21 +15,13 @@ docker ps -a --filter ancestor=ubuntu
 docker run --rm ubuntu echo "hello from ubuntu"
 ```
 
-<div dir="rtl">
-
-### container شغال
-
-</div>
+### A running container
 
 ```bash
 docker run -d --name web -p 8080:80 nginx:1.27
 ```
 
-<div dir="rtl">
-
-### الأداة الأولى: exec
-
-</div>
+### Tool one: exec
 
 ```bash
 docker exec web ls /usr/share/nginx/html
@@ -56,11 +34,7 @@ docker ps --filter name=web
 curl localhost:8080
 ```
 
-<div dir="rtl">
-
-### الأداة التانية: logs
-
-</div>
+### Tool two: logs
 
 ```bash
 docker logs web
@@ -68,11 +42,7 @@ docker logs -f web
 docker logs --tail 2 web
 ```
 
-<div dir="rtl">
-
-### الأداة التالتة: inspect
-
-</div>
+### Tool three: inspect
 
 ```bash
 docker inspect web
@@ -80,11 +50,7 @@ docker inspect --format "{{.State.Status}}" web
 docker inspect --format "{{.NetworkSettings.IPAddress}}" web
 ```
 
-<div dir="rtl">
-
-### الأداة الرابعة: cp
-
-</div>
+### Tool four: cp
 
 ```bash
 docker cp web:/etc/nginx/nginx.conf .
@@ -94,11 +60,7 @@ docker cp about.html web:/usr/share/nginx/html/
 curl localhost:8080/about.html
 ```
 
-<div dir="rtl">
-
-### التعديلات دي عايشة فين؟
-
-</div>
+### Where do these changes live?
 
 ```bash
 docker rm -f web
@@ -107,11 +69,7 @@ curl -s localhost:8080 | grep title
 curl -s localhost:8080/about.html | grep title
 ```
 
-<div dir="rtl">
-
-### ننضّف
-
-</div>
+### Clean up
 
 ```bash
 rm nginx.conf about.html
