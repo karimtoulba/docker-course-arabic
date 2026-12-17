@@ -2,7 +2,7 @@
 
 Files and commands for the free Docker course on YouTube: from zero, step by step, with no prior Linux experience needed.
 
-📺 **Video:** [YouTube video link]
+📺 **Video:** https://www.youtube.com/watch?v=oMI1Y1ghgnU
 
 ## How to use this repo
 
