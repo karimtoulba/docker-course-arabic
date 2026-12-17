@@ -50,7 +50,3 @@ curl localhost:8000
 
 Advanced Docker Compose, security, running Docker in production, troubleshooting, and CI/CD:
 [Full course link]
-
----
-
-[@karimtoulba](https://www.instagram.com/karimtoulba)
